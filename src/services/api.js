@@ -1,4 +1,10 @@
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const defaultApiUrl = import.meta.env.DEV
+  ? '/api'
+  : 'https://chai-backend-ysdj.onrender.com/api';
+const configuredApiUrl = (import.meta.env.VITE_API_URL || defaultApiUrl).trim().replace(/\/+$/, '');
+const API_URL = configuredApiUrl
+  ? `${configuredApiUrl.replace(/\/api$/i, '')}/api`
+  : '/api';
 
 const FALLBACK_PRODUCTS = [
   {
