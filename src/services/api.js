@@ -94,9 +94,10 @@ export const api = {
       const data = await request(
         `/products${category ? `?category=${encodeURIComponent(category)}` : ''}`
       );
-      if (Array.isArray(data) && data.length > 0) return data;
-    } catch {
-      // Fallback when backend/MongoDB is not running yet
+      if (Array.isArray(data)) return data;
+      throw new Error('The server returned an invalid product list.');
+    } catch (error) {
+      if (!import.meta.env.DEV) throw error;
     }
     return category
       ? FALLBACK_PRODUCTS.filter((p) => p.category === category)
@@ -105,10 +106,11 @@ export const api = {
   getProduct: async (id) => {
     try {
       return await request(`/products/${id}`);
-    } catch {
+    } catch (error) {
+      if (!import.meta.env.DEV) throw error;
       const found = FALLBACK_PRODUCTS.find((p) => p._id === id);
       if (found) return found;
-      throw new Error('Product not found');
+      throw error;
     }
   },
   createOrder: (payload) =>
