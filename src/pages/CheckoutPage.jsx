@@ -30,6 +30,11 @@ export default function CheckoutPage() {
     setError('');
 
     try {
+      if (items.some((item) => !/^[a-f\d]{24}$/i.test(item._id || ''))) {
+        clearCart();
+        throw new Error('Your cart had outdated items and has been cleared. Please add the available menu items again.');
+      }
+
       const orderPayload = {
         customer: {
           name: form.name,
