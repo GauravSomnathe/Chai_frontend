@@ -14,7 +14,7 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setError('');
     try {
-      const data = await api.adminLogin({ email, password });
+      const data = await api.adminLogin({ email: email.trim(), password });
       setAuth(data.token, data.user);
       navigate('/admin/dashboard');
     } catch (err) {
