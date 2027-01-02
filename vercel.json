@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://chai-backend-ysdj.onrender.com/api/:path*"
+      "destination": "https://chai-backend-1-3rk4.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
